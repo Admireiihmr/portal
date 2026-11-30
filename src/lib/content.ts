@@ -11,18 +11,25 @@ export const PHOTOS: { src: string; caption: string; wide?: boolean }[] = [
 ];
 
 
+export const KEY_DATES = [
+  { date: "9 December 2026", t: "Submission Deadline", d: "Last date to submit your entry." },
+  { date: "13 December 2026", t: "1st Round Results", d: "Results of the first round are announced." },
+  { date: "19 December 2026", t: "Foundation Day Presentations", d: "The final 15 shortlisted students present on Foundation Day." },
+];
+
 export const STEPS = [
   { t: "Have an Idea", d: "Identify a relevant healthcare challenge and a creative solution." },
-  { t: "Submit Your Prototype", d: "Fill in your details and upload your abstract." },
+  { t: "Submit Your Prototype", d: "Fill in your details and upload your abstract by 9 December." },
   { t: "Initial Screening", d: "Submissions are checked for completeness and eligibility." },
   { t: "Expert Review", d: "Domain experts evaluate each prototype and select the best ideas." },
-  { t: "Shortlist of 15", d: "The top 15 ideas are selected to present on Foundation Day." },
+  { t: "Shortlist of 15", d: "The top 15 ideas are selected to present on Foundation Day, 19 December." },
   { t: "Prepare Your Pitch", d: "Create a PPT, poster or video covering your problem, idea and impact." },
-  { t: "Present on Foundation Day", d: "The 15 shortlisted students present their ideas to the expert panel." },
+  { t: "Present on Foundation Day", d: "On 19 December, the 15 shortlisted students present their ideas to the expert panel." },
   { t: "Awards & Recognition", d: "Three winners and three consolation awards are announced, with certificates for all presenters." },
 ];
 
 export const FAQ = [
+  { q: "What are the important dates?", a: "Submission deadline: 9 December 2026. 1st round results: 13 December 2026. The final 15 shortlisted students present on Foundation Day, 19 December 2026." },
   { q: "Who can take part?", a: "Any current IIHMR Bangalore student, first or second year. The event is not open to external participants." },
   { q: "Can I submit as a team?", a: "No. Entries are individual and there is a single presenter. You can list your contributors and they will be acknowledged, but the certificate is issued only in the presenter's name." },
   { q: "What should my abstract contain?", a: "A short description of the problem, your idea, how it works and the impact you expect. A page or two is enough, saved as a PDF, Word (.docx) or image file." },
