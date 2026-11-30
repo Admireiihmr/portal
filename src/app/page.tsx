@@ -9,6 +9,7 @@ import PhotoTicker from "@/components/PhotoTicker";
 import SideNav from "@/components/SideNav";
 import Steps from "@/components/Steps";
 import SubmitForm from "@/components/SubmitForm";
+import ThemeWheel from "@/components/ThemeWheel";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <SideNav />
       <main>
         <Hero />
+        <ThemeWheel />
 
         <div className="tickers">
           <PhotoTicker />

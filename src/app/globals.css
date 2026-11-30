@@ -680,6 +680,48 @@ img { display: block; max-width: 100%; }
   .hero-dates th, .hero-dates td { padding: 10px; font-size: 0.86rem; }
 }
 
+/* ───────── theme wheel (below the landing page) ───────── */
+.tw { position: relative; overflow: hidden; padding: 72px 0 64px; color: #14103a; background: radial-gradient(circle at 50% 58%, #ffffff 0%, #f1ecff 45%, #e7dfff 100%); scroll-margin-top: var(--nav); }
+.tw-head { text-align: center; margin-bottom: 28px; }
+.tw-title { font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+.tw-title em { font-style: normal; color: transparent; background: linear-gradient(90deg, #5a37d6, #7b5cff 60%, #8f6cff); -webkit-background-clip: text; background-clip: text; }
+.tw-sub { margin-top: 10px; color: #4f4a6e; font-size: 1.05rem; }
+.tw-wheel { position: relative; width: min(680px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.tw-ring, .tw-beam { position: absolute; border-radius: 50%; pointer-events: none; }
+.tw-ring.r1 { inset: 11%; border: 2px dashed rgba(107, 77, 230, 0.45); animation: twSpin 60s linear infinite; }
+.tw-ring.r2 { inset: 22%; border: 1px solid rgba(107, 77, 230, 0.22); }
+.tw-ring.r3 { inset: 28%; border: 2px solid var(--tc); animation: twPulse 2.6s ease-out infinite; transition: border-color 0.4s; }
+/* a wedge of light, centred on 12 o'clock and rotated to the highlighted theme */
+.tw-beam { inset: 11%; opacity: 0.32; background: conic-gradient(from -26deg, transparent, var(--tc) 26deg, transparent 52deg, transparent); -webkit-mask: radial-gradient(closest-side, transparent 48%, #000 50%); mask: radial-gradient(closest-side, transparent 48%, #000 50%); }
+.tw-hub { position: absolute; inset: 31%; display: grid; place-items: center; padding: 12px; border-radius: 50%; text-align: center; color: #fff; background: radial-gradient(circle at 32% 28%, #7b5cff, #3b2496 62%, #24155f); border: 6px solid #fff; box-shadow: 0 0 0 4px var(--tc), 0 24px 50px -16px rgba(50, 30, 130, 0.6); transition: box-shadow 0.4s; }
+.tw-hub-in { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tw-hub-in b { font: 700 1.35rem/1.2 var(--font-display), sans-serif; }
+.tw-hub-in small { font-size: 0.78rem; color: rgba(255, 255, 255, 0.75); }
+.tw-list { list-style: none; margin: 0; padding: 0; }
+.tw-list li { position: absolute; width: 0; height: 0; }
+.tw-list button { position: absolute; left: -66px; top: -38px; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.tw-dot { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; color: var(--c); background: #fff; border: 3px solid var(--c); box-shadow: 0 12px 26px -12px rgba(50, 30, 130, 0.55); transition: transform 0.35s var(--ease), background 0.3s, color 0.3s, box-shadow 0.35s; }
+.tw-name { padding: 4px 10px; border-radius: 999px; font: 700 0.84rem/1.25 var(--font-body), sans-serif; text-align: center; color: #14103a; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 12px -6px rgba(50, 30, 130, 0.45); transition: background 0.3s, color 0.3s; }
+.tw-list button.on .tw-dot { transform: scale(1.18); color: #fff; background: var(--c); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 22%, transparent), 0 16px 30px -10px var(--c); }
+.tw-list button.on .tw-name { color: #fff; background: #14103a; }
+.tw-list button:focus-visible { outline: none; }
+.tw-list button:focus-visible .tw-dot { outline: 3px solid #14103a; outline-offset: 4px; }
+@keyframes twSpin { to { transform: rotate(360deg); } }
+@keyframes twPulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.3); opacity: 0; } }
+@media (max-width: 600px) {
+  .tw { padding: 48px 0 44px; }
+  .tw-list button { left: -42px; top: -26px; width: 84px; gap: 5px; }
+  .tw-dot { width: 52px; height: 52px; border-width: 2px; }
+  .tw-dot .icon { width: 22px; height: 22px; }
+  .tw-name { padding: 2px 6px; border-radius: 8px; font-size: 0.66rem; }
+  .tw-hub { inset: 31%; padding: 6px; border-width: 3px; }
+  .tw-hub-in { gap: 4px; }
+  .tw-hub-in .icon { width: 24px; height: 24px; }
+  .tw-hub-in b { font-size: 0.8rem; }
+  .tw-hub-in small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-ring.r1, .tw-ring.r3 { animation: none; } .tw-ring.r3 { opacity: 0; } }
+
 /* highlighted status pill in the hero */
 .hero .hero-pill { padding: 10px 20px 10px 14px; font-size: 0.98rem; font-weight: 700; color: #fff; letter-spacing: 0.01em; background: linear-gradient(90deg, rgba(255, 210, 0, 0.18), rgba(167, 139, 255, 0.18)); border: 1.5px solid rgba(255, 210, 0, 0.85); box-shadow: 0 0 22px rgba(255, 210, 0, 0.35), inset 0 0 14px rgba(255, 210, 0, 0.12); }
 .hero .hero-pill .live { width: 10px; height: 10px; background: #ffd200; box-shadow: 0 0 0 0 rgba(255, 210, 0, 0.7); animation: pillPulse 1.8s ease-out infinite; }
