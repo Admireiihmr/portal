@@ -2,6 +2,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { STEPS } from "@/lib/content";
 import { Trophy } from "./Awards";
+import GuidelinesButton from "./Guidelines";
 import Icon from "./Icon";
 import Parallax from "./Parallax";
 import Tilt from "./Tilt";
@@ -301,6 +302,12 @@ export default function Steps() {
               </div>
               <h3>{s.t}</h3>
               <p>{s.d}</p>
+              {s.date && (
+                <span className="st-when">
+                  <Icon name="calendar" size={15} /> {s.date}
+                </span>
+              )}
+              {s.guidelines && <GuidelinesButton className="st-guide" />}
               {i % 4 !== 3 && (
                 <motion.span className="st-next" aria-hidden animate={reduce ? undefined : { x: [0, 4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.15 }}>
                   <Icon name="chevron" size={18} />

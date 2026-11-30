@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { THEMES } from "@/lib/config";
 import Icon from "./Icon";
 
-const ease = [0.2, 0.8, 0.2, 1] as const;
 
 /* icon and accent colour for each theme */
 const LOOK: Record<(typeof THEMES)[number], { icon: string; color: string }> = {
@@ -26,10 +25,9 @@ const SPOTS = THEMES.map((_, i) => {
   return { left: `${(50 + RADIUS * Math.cos(a)).toFixed(3)}%`, top: `${(50 + RADIUS * Math.sin(a)).toFixed(3)}%` };
 });
 
-/** The themes arranged in a circle. A beam sweeps round to the highlighted one. */
+/** The only themes on offer, arranged in a circle. A beam sweeps round to the highlighted one. */
 export default function ThemeWheel() {
   const reduce = useReducedMotion();
-  const inView = { once: true, margin: "-80px" } as const;
   // `turn` keeps counting up or down, so the beam always takes the short way round
   const [turn, setTurn] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -51,22 +49,10 @@ export default function ThemeWheel() {
   }, [paused, reduce]);
 
   return (
-    <section id="themes" className="tw" aria-labelledby="tw-title">
-      <div className="wrap">
-        <motion.div className="tw-head" initial={{ opacity: 0, y: reduce ? 0 : 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ duration: 0.7, ease }}>
-          <h2 id="tw-title" className="tw-title">
-            Explore the <em>Themes</em>
-          </h2>
-          <p className="tw-sub">Choose one of {n} themes for your idea.</p>
-        </motion.div>
-
-        <motion.div
+    <div id="themes" className="tw" role="group" aria-label={`The ${n} themes`}>
+        <div
           className="tw-wheel"
           style={{ ["--tc" as string]: LOOK[theme].color }}
-          initial={{ opacity: 0, scale: reduce ? 1 : 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={inView}
-          transition={{ duration: 0.9, ease }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -83,7 +69,7 @@ export default function ThemeWheel() {
                 <Icon name={LOOK[theme].icon} size={44} />
                 <b>{theme}</b>
                 <small>
-                  Theme {active + 1} of {n}
+                  {active + 1} of {n} themes
                 </small>
               </motion.div>
             </AnimatePresence>
@@ -101,8 +87,7 @@ export default function ThemeWheel() {
               </li>
             ))}
           </ul>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+    </div>
   );
 }

@@ -680,48 +680,6 @@ img { display: block; max-width: 100%; }
   .hero-dates th, .hero-dates td { padding: 10px; font-size: 0.86rem; }
 }
 
-/* ───────── theme wheel (below the landing page) ───────── */
-.tw { position: relative; overflow: hidden; padding: 72px 0 64px; color: #14103a; background: radial-gradient(circle at 50% 58%, #ffffff 0%, #f1ecff 45%, #e7dfff 100%); scroll-margin-top: var(--nav); }
-.tw-head { text-align: center; margin-bottom: 28px; }
-.tw-title { font-size: clamp(2.1rem, 4vw, 3.4rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
-.tw-title em { font-style: normal; color: transparent; background: linear-gradient(90deg, #5a37d6, #7b5cff 60%, #8f6cff); -webkit-background-clip: text; background-clip: text; }
-.tw-sub { margin-top: 10px; color: #4f4a6e; font-size: 1.05rem; }
-.tw-wheel { position: relative; width: min(680px, 100%); aspect-ratio: 1; margin: 0 auto; }
-.tw-ring, .tw-beam { position: absolute; border-radius: 50%; pointer-events: none; }
-.tw-ring.r1 { inset: 11%; border: 2px dashed rgba(107, 77, 230, 0.45); animation: twSpin 60s linear infinite; }
-.tw-ring.r2 { inset: 22%; border: 1px solid rgba(107, 77, 230, 0.22); }
-.tw-ring.r3 { inset: 28%; border: 2px solid var(--tc); animation: twPulse 2.6s ease-out infinite; transition: border-color 0.4s; }
-/* a wedge of light, centred on 12 o'clock and rotated to the highlighted theme */
-.tw-beam { inset: 11%; opacity: 0.32; background: conic-gradient(from -26deg, transparent, var(--tc) 26deg, transparent 52deg, transparent); -webkit-mask: radial-gradient(closest-side, transparent 48%, #000 50%); mask: radial-gradient(closest-side, transparent 48%, #000 50%); }
-.tw-hub { position: absolute; inset: 31%; display: grid; place-items: center; padding: 12px; border-radius: 50%; text-align: center; color: #fff; background: radial-gradient(circle at 32% 28%, #7b5cff, #3b2496 62%, #24155f); border: 6px solid #fff; box-shadow: 0 0 0 4px var(--tc), 0 24px 50px -16px rgba(50, 30, 130, 0.6); transition: box-shadow 0.4s; }
-.tw-hub-in { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.tw-hub-in b { font: 700 1.35rem/1.2 var(--font-display), sans-serif; }
-.tw-hub-in small { font-size: 0.78rem; color: rgba(255, 255, 255, 0.75); }
-.tw-list { list-style: none; margin: 0; padding: 0; }
-.tw-list li { position: absolute; width: 0; height: 0; }
-.tw-list button { position: absolute; left: -66px; top: -38px; width: 132px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
-.tw-dot { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%; color: var(--c); background: #fff; border: 3px solid var(--c); box-shadow: 0 12px 26px -12px rgba(50, 30, 130, 0.55); transition: transform 0.35s var(--ease), background 0.3s, color 0.3s, box-shadow 0.35s; }
-.tw-name { padding: 4px 10px; border-radius: 999px; font: 700 0.84rem/1.25 var(--font-body), sans-serif; text-align: center; color: #14103a; background: rgba(255, 255, 255, 0.92); box-shadow: 0 4px 12px -6px rgba(50, 30, 130, 0.45); transition: background 0.3s, color 0.3s; }
-.tw-list button.on .tw-dot { transform: scale(1.18); color: #fff; background: var(--c); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 22%, transparent), 0 16px 30px -10px var(--c); }
-.tw-list button.on .tw-name { color: #fff; background: #14103a; }
-.tw-list button:focus-visible { outline: none; }
-.tw-list button:focus-visible .tw-dot { outline: 3px solid #14103a; outline-offset: 4px; }
-@keyframes twSpin { to { transform: rotate(360deg); } }
-@keyframes twPulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.3); opacity: 0; } }
-@media (max-width: 600px) {
-  .tw { padding: 48px 0 44px; }
-  .tw-list button { left: -42px; top: -26px; width: 84px; gap: 5px; }
-  .tw-dot { width: 52px; height: 52px; border-width: 2px; }
-  .tw-dot .icon { width: 22px; height: 22px; }
-  .tw-name { padding: 2px 6px; border-radius: 8px; font-size: 0.66rem; }
-  .tw-hub { inset: 31%; padding: 6px; border-width: 3px; }
-  .tw-hub-in { gap: 4px; }
-  .tw-hub-in .icon { width: 24px; height: 24px; }
-  .tw-hub-in b { font-size: 0.8rem; }
-  .tw-hub-in small { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .tw-ring.r1, .tw-ring.r3 { animation: none; } .tw-ring.r3 { opacity: 0; } }
-
 /* highlighted status pill in the hero */
 .hero .hero-pill { padding: 10px 20px 10px 14px; font-size: 0.98rem; font-weight: 700; color: #fff; letter-spacing: 0.01em; background: linear-gradient(90deg, rgba(255, 210, 0, 0.18), rgba(167, 139, 255, 0.18)); border: 1.5px solid rgba(255, 210, 0, 0.85); box-shadow: 0 0 22px rgba(255, 210, 0, 0.35), inset 0 0 14px rgba(255, 210, 0, 0.12); }
 .hero .hero-pill .live { width: 10px; height: 10px; background: #ffd200; box-shadow: 0 0 0 0 rgba(255, 210, 0, 0.7); animation: pillPulse 1.8s ease-out infinite; }
@@ -743,3 +701,73 @@ img { display: block; max-width: 100%; }
 .st-card { background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 14px 34px -16px rgba(72, 50, 170, 0.35); backdrop-filter: blur(8px); }
 .st-card:hover { box-shadow: 0 22px 44px -16px rgba(72, 50, 170, 0.45); }
 .st-connector { filter: drop-shadow(0 0 4px rgba(143, 108, 255, 0.6)); }
+
+/* ───────── theme wheel (right side of the landing page) ───────── */
+/* all sizes inside the wheel are in cqw (% of the wheel's width), so it scales as one piece */
+.tw { width: 100%; container-type: inline-size; scroll-margin-top: var(--nav); }
+.tw-wheel { position: relative; width: 100%; aspect-ratio: 1; }
+.tw-ring, .tw-beam { position: absolute; border-radius: 50%; pointer-events: none; }
+.tw-ring.r1 { inset: 11%; border: 2px dashed rgba(201, 180, 255, 0.55); animation: twSpin 60s linear infinite; }
+.tw-ring.r2 { inset: 22%; border: 1px solid rgba(201, 180, 255, 0.3); }
+.tw-ring.r3 { inset: 28%; border: 2px solid var(--tc); animation: twPulse 2.6s ease-out infinite; transition: border-color 0.4s; }
+/* a wedge of light, centred on 12 o'clock and rotated to the highlighted theme */
+.tw-beam { inset: 11%; opacity: 0.55; background: conic-gradient(from -26deg, transparent, var(--tc) 26deg, transparent 52deg, transparent); -webkit-mask: radial-gradient(closest-side, transparent 48%, #000 50%); mask: radial-gradient(closest-side, transparent 48%, #000 50%); }
+.tw-hub { position: absolute; inset: 31%; display: grid; place-items: center; padding: 1.5cqw; border-radius: 50%; text-align: center; color: #fff; background: radial-gradient(circle at 32% 28%, #7b5cff, #3b2496 62%, #24155f); border: 0.9cqw solid #fff; box-shadow: 0 0 0 4px var(--tc), 0 0 44px var(--tc); transition: box-shadow 0.4s; }
+.tw-hub-in { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
+.tw-hub-in .icon { width: 7.5cqw; height: 7.5cqw; }
+.tw-hub-in b { font: 700 4cqw/1.2 var(--font-display), sans-serif; }
+.tw-hub-in small { font-size: max(0.64rem, 2.2cqw); color: rgba(255, 255, 255, 0.78); }
+.tw-list { list-style: none; margin: 0; padding: 0; }
+.tw-list li { position: absolute; width: 0; height: 0; }
+.tw-list button { position: absolute; left: -11cqw; top: -6cqw; width: 22cqw; display: flex; flex-direction: column; align-items: center; gap: 1cqw; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.tw-dot { width: 12cqw; height: 12cqw; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--c); background: #fff; border: 3px solid var(--c); box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.6); transition: transform 0.35s var(--ease), background 0.3s, color 0.3s, box-shadow 0.35s; }
+.tw-dot .icon { width: 48%; height: 48%; }
+.tw-name { padding: 0.4cqw 1.4cqw; border-radius: 12px; font: 700 max(0.62rem, 2.35cqw)/1.2 var(--font-body), sans-serif; text-align: center; color: #14103a; background: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6); transition: background 0.3s, color 0.3s; }
+.tw-list button.on .tw-dot { transform: scale(1.18); color: #fff; background: var(--c); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.35), 0 0 28px var(--c); }
+.tw-list button.on .tw-name { color: #241a06; background: #ffd200; }
+.tw-list button:focus-visible { outline: none; }
+.tw-list button:focus-visible .tw-dot { outline: 3px solid #fff; outline-offset: 4px; }
+@keyframes twSpin { to { transform: rotate(360deg); } }
+@keyframes twPulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.3); opacity: 0; } }
+@media (max-width: 480px) { .tw-hub-in small { display: none; } .tw-hub-in b { font-size: max(0.72rem, 4cqw); } }
+@media (prefers-reduced-motion: reduce) { .tw-ring.r1, .tw-ring.r3 { animation: none; } .tw-ring.r3 { opacity: 0; } }
+
+/* ───────── landing page fits on one screen (dates table visible without scrolling) ───────── */
+.hero-in { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); min-height: 100vh; min-height: 100svh; padding-top: calc(var(--nav) + 8px); padding-bottom: 28px; }
+.hero h1 { font-size: clamp(2.4rem, min(5vw, 8.4vh), 5rem); }
+.hero-pill { margin-bottom: min(20px, 1.8vh); }
+.hero .ecg { height: min(32px, 3.4vh); }
+.hero-lead { margin-top: min(18px, 1.6vh); max-width: 56ch; font-size: clamp(0.92rem, 2.2vh, 1.06rem); line-height: 1.5; }
+.hero-dates { margin-top: min(18px, 1.8vh); }
+.hero-dates caption { padding-block: min(11px, 1.1vh); }
+.hero-dates th, .hero-dates td { padding-block: min(10px, 1.05vh); }
+.hero-cta { margin-top: min(22px, 2.2vh); }
+.hero-facts { margin-top: 24px; padding-top: 18px; }
+/* the wheel is never taller than the space under the header */
+.hero-visual { width: min(100%, calc(100vh - var(--nav) - 40px), 640px); justify-self: center; perspective: none; }
+@media (min-width: 901px) and (max-height: 900px) {
+  .hero-facts { display: none; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .hero-dates thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero .btn-lg { min-height: 44px; }
+}
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--nav) + 16px); padding-bottom: 56px; gap: 30px; }
+  .hero-visual { width: min(100%, 520px); }
+}
+
+/* ───────── guidelines popup and step-card dates ───────── */
+.st-when { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; font: 700 0.84rem/1.3 var(--font-body), sans-serif; color: #241a06; background: #ffd200; box-shadow: 0 6px 16px -8px rgba(190, 140, 0, 0.8); }
+.st-guide { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer; font: 700 0.9rem var(--font-body), sans-serif; color: #fff; background: linear-gradient(90deg, #7b5cff, #5636d0); box-shadow: 0 8px 18px -8px rgba(86, 54, 208, 0.8); }
+.st-guide:hover { filter: brightness(1.1); }
+.gl { width: min(520px, calc(100% - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 0; border-radius: 22px; overflow: auto; color: #14103a; background: #fff; box-shadow: 0 30px 80px -20px rgba(10, 5, 40, 0.7); }
+.gl::backdrop { background: rgba(16, 10, 44, 0.7); backdrop-filter: blur(4px); }
+.gl-panel { padding: 22px 24px 24px; }
+.gl-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.gl-head h2 { font: 700 1.35rem/1.25 var(--font-display), sans-serif; }
+.gl-x { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border: 0; border-radius: 10px; cursor: pointer; color: #3a2a8a; background: #f1edff; }
+.gl ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
+.gl li { padding: 11px 14px; border-radius: 12px; line-height: 1.45; background: #f6f3ff; border-left: 4px solid #7b5cff; }
+.gl-ok { width: 100%; justify-content: center; }
+html:has(.gl[open]) { overflow: hidden; }

@@ -1,11 +1,12 @@
 "use client";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import Image from "next/image";
-import { useId, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useId } from "react";
+import { THEMES } from "@/lib/config";
 import { KEY_DATES } from "@/lib/content";
+import GuidelinesButton from "./Guidelines";
 import Icon from "./Icon";
 import Magnetic from "./Magnetic";
-import Parallax from "./Parallax";
+import ThemeWheel from "./ThemeWheel";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
@@ -110,107 +111,8 @@ function Waves() {
   );
 }
 
-/** Hexagon tiles with medical icons: heart-pulse, plus, capsule, DNA with people. */
-function HexCluster() {
-  const hex = "M50 4l40 23v46L50 96 10 73V27z";
-  const tiles: { x: number; y: number; icon: ReactNode; d: number }[] = [
-    {
-      x: 10, y: 0, d: 0,
-      icon: <path d="M50 70C34 59 26 50 26 40c0-8 6-13 12-13 5 0 9 3 12 7 3-4 7-7 12-7 6 0 12 5 12 13 0 10-8 19-24 30zM30 47h10l4-7 6 14 4-7h16" />,
-    },
-    { x: 94, y: 52, d: 0.4, icon: <path d="M44 32h12v12h12v12H56v12H44V56H32V44h12z" fill="#fff" stroke="none" /> },
-    {
-      x: 10, y: 104, d: 0.8,
-      icon: (
-        <g transform="rotate(-40 50 50)">
-          <rect x="36" y="26" width="28" height="48" rx="14" />
-          <path d="M36 50h28" />
-        </g>
-      ),
-    },
-    {
-      x: 10, y: 208, d: 1.2,
-      icon: (
-        <g>
-          <path d="M40 26c0 10 20 14 20 24S40 64 40 74M60 26c0 10-20 14-20 24s20 14 20 24M42 34h16M42 66h16" />
-          <circle cx="28" cy="52" r="5" />
-          <path d="M20 72c0-6 4-10 8-10s8 4 8 10" />
-          <circle cx="72" cy="52" r="5" />
-          <path d="M64 72c0-6 4-10 8-10s8 4 8 10" />
-        </g>
-      ),
-    },
-  ];
-  return (
-    <svg className="hx" viewBox="0 0 200 310" aria-hidden="true">
-      <defs>
-        <linearGradient id="hxFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8f6cff" stopOpacity=".35" />
-          <stop offset="1" stopColor="#3a2690" stopOpacity=".55" />
-        </linearGradient>
-        <filter id="hxGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="3" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      {tiles.map((t, i) => (
-        <g key={i} transform={`translate(${t.x} ${t.y})`}>
-          <g className="hx-tile" style={{ animationDelay: `${-t.d}s` }}>
-            <path d={hex} fill="url(#hxFill)" stroke="#c9b4ff" strokeWidth="2.5" filter="url(#hxGlow)" />
-            <path d="M50 12l33 19v38" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="2" />
-            <g fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-              {t.icon}
-            </g>
-          </g>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
-/** Glowing ECG trace with medical crosses (top right). */
-function PulseCorner() {
-  return (
-    <svg className="hero-pulse" viewBox="0 0 420 200" aria-hidden="true">
-      <g fill="none" stroke="#c9b4ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="glow-stroke">
-        <path className="ecg-run" d="M0 90h150l12-22 14 40 16-96 18 130 14-52h196" />
-        <path d="M330 60h22V38h24v22h22v24h-22v22h-24V84h-22z" />
-        <path d="M262 136h12v-12h14v12h12v14h-12v12h-14v-12h-12z" opacity=".75" />
-      </g>
-    </svg>
-  );
-}
-
-/** Glass cube with a glowing plus (bottom right). */
-function DeskCorner() {
-  return (
-    <svg className="hero-desk" viewBox="0 0 420 260" aria-hidden="true">
-      <defs>
-        <linearGradient id="cubeG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity=".55" />
-          <stop offset="1" stopColor="#a78bff" stopOpacity=".2" />
-        </linearGradient>
-      </defs>
-      <g className="cube-float">
-        <path d="M260 70l70-28 70 28v86l-70 30-70-30z" fill="url(#cubeG)" stroke="#e6dcff" strokeWidth="2.5" />
-        <path d="M260 70l70 30 70-30M330 100v86" fill="none" stroke="#e6dcff" strokeWidth="2" opacity=".7" />
-        <path d="M312 118h12v-14h12v14h12v12h-12v14h-12v-14h-12z" fill="#fff" className="glow-fill" />
-      </g>
-    </svg>
-  );
-}
-
 export default function Hero() {
   const reduce = useReducedMotion();
-
-  // card tilts towards the pointer (desktop pointers only)
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const rotY = useSpring(useTransform(mx, [-1, 1], [-10, -2]), { stiffness: 90, damping: 18 });
-  const rotX = useSpring(useTransform(my, [-1, 1], [4, 0]), { stiffness: 90, damping: 18 });
 
   const rise = (d: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 18 },
@@ -223,25 +125,12 @@ export default function Hero() {
       id="top"
       className="hero"
       aria-label="Foundation Day Idea Presentation"
-      onPointerMove={(e) => {
-        if (reduce || e.pointerType !== "mouse") return;
-        mx.set((e.clientX / window.innerWidth - 0.5) * 2);
-        my.set((e.clientY / window.innerHeight - 0.5) * 2);
-      }}
     >
       <div className="hero-glow g1" aria-hidden />
       <div className="hero-glow g2" aria-hidden />
       <Waves />
-      <PulseCorner />
-      <DeskCorner />
 
       <div className="hero-in">
-        <motion.div className="hero-hex" initial={{ opacity: 0, x: reduce ? 0 : -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, ease }}>
-          <Parallax y={-30}>
-            <HexCluster />
-          </Parallax>
-        </motion.div>
-
         <div className="hero-copy">
           <motion.p className="hero-pill" {...rise(0.05)}>
             <i className="live" aria-hidden /> Foundation Day 2026 • Submissions Open
@@ -279,8 +168,29 @@ export default function Hero() {
             </svg>
           </h1>
           <motion.p className="hero-lead" {...rise(0.35)}>
-            Have an idea that could improve healthcare? Submit a short prototype. Fifteen students will present to an expert panel on Foundation Day.
+            Have an idea that could improve healthcare? Submit it under one of these {THEMES.length} themes. Fifteen students will present to an expert panel on Foundation Day.
           </motion.p>
+          <motion.div className="hero-dates" {...rise(0.65)}>
+            <table>
+              <caption>
+                <Icon name="calendar" size={18} /> Important Dates
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Event</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {KEY_DATES.map((k) => (
+                  <tr key={k.t}>
+                    <th scope="row">{k.t}</th>
+                    <td>{k.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
           <motion.div className="hero-cta" {...rise(0.45)}>
             <Magnetic>
               <a href="#submit" className="btn btn-primary btn-lg">
@@ -288,9 +198,7 @@ export default function Hero() {
               </a>
             </Magnetic>
             <Magnetic>
-              <a href="#guidelines" className="btn btn-glow btn-lg">
-                <Icon name="book" size={18} /> Guidelines
-              </a>
+              <GuidelinesButton className="btn btn-glow btn-lg" />
             </Magnetic>
           </motion.div>
           <motion.dl className="hero-facts" {...rise(0.55)}>
@@ -313,52 +221,10 @@ export default function Hero() {
               </span>
             </div>
           </motion.dl>
-          <motion.div className="hero-dates" {...rise(0.65)}>
-            <table>
-              <caption>
-                <Icon name="calendar" size={18} /> Important Dates
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Event</th>
-                  <th scope="col">Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {KEY_DATES.map((k) => (
-                  <tr key={k.t}>
-                    <th scope="row">{k.t}</th>
-                    <td>{k.date}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </motion.div>
         </div>
 
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, x: reduce ? 0 : 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.2, duration: 1, ease }}
-        >
-          <motion.div className="hv-3d" style={reduce ? undefined : { rotateY: rotY, rotateX: rotX }}>
-            <span className="hv-frame f1" aria-hidden />
-            <div className="hv-card">
-              <Image
-                src="/images/iihmr-campus-facade.jpg"
-                alt="The IIHMR Bangalore campus building"
-                fill
-                priority
-                quality={90}
-                sizes="(max-width: 900px) 100vw, 50vw"
-                style={{ objectFit: "cover", objectPosition: "45% 55%" }}
-              />
-              <span className="hero-caption">
-                <Icon name="pin" size={15} /> IIHMR Bangalore – Electronic City
-              </span>
-            </div>
-          </motion.div>
+        <motion.div className="hero-visual" initial={{ opacity: 0, x: reduce ? 0 : 60 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2, duration: 1, ease }}>
+          <ThemeWheel />
         </motion.div>
       </div>
     </section>
