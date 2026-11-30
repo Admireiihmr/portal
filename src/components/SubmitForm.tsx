@@ -370,27 +370,34 @@ export default function SubmitForm() {
                       <Err k="branch" />
                     </Field>
                   </div>
-                  <Field icon="layers">
-                    <label htmlFor="theme">Themes *</label>
-                    <select id="theme" value={v.theme} onChange={set("theme")} {...aria("theme")}>
-                      <option value="">Select a theme</option>
-                      {THEMES.map((t) => (
-                        <option key={t}>{t}</option>
-                      ))}
-                    </select>
-                    <Err k="theme" />
-                  </Field>
-
-                  <Field icon="bulb">
-                    <label htmlFor="title">Title of your idea *</label>
-                    <input id="title" placeholder="Enter a concise title for your idea" value={v.title} onChange={set("title")} {...aria("title")} />
-                    <Err k="title" />
-                  </Field>
-
-                  <Field icon="users">
-                    <label htmlFor="collab">Contributors (if any)</label>
-                    <input id="collab" placeholder="Enter contributor names, if any" value={v.collaborators} onChange={set("collaborators")} />
-                  </Field>
+                  <div className="row">
+                    <Field icon="layers">
+                      <label htmlFor="theme">Themes *</label>
+                      <select id="theme" value={v.theme} onChange={set("theme")} {...aria("theme")}>
+                        <option value="">Select a theme</option>
+                        {THEMES.map((t) => (
+                          <option key={t}>{t}</option>
+                        ))}
+                      </select>
+                      <Err k="theme" />
+                    </Field>
+                    <Field icon="bulb">
+                      <label htmlFor="title">Title of your idea *</label>
+                      <input id="title" placeholder="Enter a concise title for your idea" value={v.title} onChange={set("title")} {...aria("title")} />
+                      <Err k="title" />
+                    </Field>
+                  </div>
+                  <div className="row">
+                    <Field icon="users">
+                      <label htmlFor="collab">Contributors (if any)</label>
+                      <input id="collab" placeholder="Enter contributor names, if any" value={v.collaborators} onChange={set("collaborators")} />
+                    </Field>
+                    <Field icon="link">
+                      <label htmlFor="link">Prototype link *</label>
+                      <input id="link" type="url" inputMode="url" autoComplete="off" placeholder="https://… link to your prototype" value={v.link} onChange={set("link")} {...aria("link")} />
+                      <Err k="link" />
+                    </Field>
+                  </div>
 
                   <Field icon="clip">
                     <span className="lbl">Abstract *</span>
@@ -430,12 +437,6 @@ export default function SubmitForm() {
                       )}
                     </div>
                     <Err k="file" />
-                  </Field>
-
-                  <Field icon="link">
-                    <label htmlFor="link">Prototype link *</label>
-                    <input id="link" type="url" inputMode="url" autoComplete="off" placeholder="https://… link to your prototype" value={v.link} onChange={set("link")} {...aria("link")} />
-                    <Err k="link" />
                   </Field>
 
                   {/* honeypot: real people never see this */}
