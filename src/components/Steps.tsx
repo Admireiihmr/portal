@@ -1,6 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { KEY_DATES, STEPS } from "@/lib/content";
+import { STEPS } from "@/lib/content";
 import { Trophy } from "./Awards";
 import Icon from "./Icon";
 import Parallax from "./Parallax";
@@ -229,19 +229,6 @@ export default function Steps() {
             </Parallax>
           </motion.div>
         </div>
-
-        <ol className="st-dates" aria-label="Important dates">
-          {KEY_DATES.map((k, i) => (
-            <motion.li key={k.t} initial={{ opacity: 0, y: reduce ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ duration: 0.6, delay: i * 0.12, ease }}>
-              <span className="st-date-ic" aria-hidden>
-                <Icon name="calendar" size={20} />
-              </span>
-              <b>{k.date}</b>
-              <h3>{k.t}</h3>
-              <p>{k.d}</p>
-            </motion.li>
-          ))}
-        </ol>
 
         {/* who can enter: two guideline cards, each as wide as two step cards */}
         <div className="st-pre">

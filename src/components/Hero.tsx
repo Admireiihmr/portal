@@ -2,7 +2,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useId, type ReactNode } from "react";
-import { DEADLINE_TEXT } from "@/lib/config";
+import { KEY_DATES } from "@/lib/content";
 import Icon from "./Icon";
 import Magnetic from "./Magnetic";
 import Parallax from "./Parallax";
@@ -309,19 +309,18 @@ export default function Hero() {
               </motion.span>
               <span>
                 <dt>Awards</dt>
-                <dd>6</dd>
-              </span>
-            </div>
-            <div>
-              <motion.span className="fact-ic" whileHover={reduce ? undefined : { rotate: [0, -12, 12, 0], scale: 1.12 }} transition={{ duration: 0.5 }}>
-                <Icon name="calendar" size={20} />
-              </motion.span>
-              <span>
-                <dt>Deadline</dt>
-                <dd className="sm">{DEADLINE_TEXT}</dd>
+                <dd>3</dd>
               </span>
             </div>
           </motion.dl>
+          <motion.ul className="hero-dates" aria-label="Important dates" {...rise(0.65)}>
+            {KEY_DATES.map((k) => (
+              <li key={k.t}>
+                <span>{k.t}</span>
+                <b>{k.date}</b>
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
         <motion.div

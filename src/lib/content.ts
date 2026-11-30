@@ -12,20 +12,20 @@ export const PHOTOS: { src: string; caption: string; wide?: boolean }[] = [
 
 
 export const KEY_DATES = [
-  { date: "9 December 2026", t: "Submission Deadline", d: "Last date to submit your entry." },
-  { date: "13 December 2026", t: "1st Round Results", d: "Results of the first round are announced." },
-  { date: "19 December 2026", t: "Foundation Day Presentations", d: "The final 15 shortlisted students present on Foundation Day." },
+  { date: "9 December 2026", t: "Submission deadline" },
+  { date: "13 December 2026", t: "1st round results" },
+  { date: "19 December 2026", t: "Final 15 present on Foundation Day" },
 ];
 
 export const STEPS = [
   { t: "Have an Idea", d: "Identify a relevant healthcare challenge and a creative solution." },
-  { t: "Submit Your Prototype", d: "Fill in your details and upload your abstract by 9 December." },
+  { t: "Submit Your Prototype", d: "Fill in your details and upload your abstract." },
   { t: "Initial Screening", d: "Submissions are checked for completeness and eligibility." },
   { t: "Expert Review", d: "Domain experts evaluate each prototype and select the best ideas." },
-  { t: "Shortlist of 15", d: "The top 15 ideas are selected to present on Foundation Day, 19 December." },
+  { t: "Shortlist of 15", d: "The top 15 ideas are selected to present on Foundation Day." },
   { t: "Prepare Your Pitch", d: "Create a PPT, poster or video covering your problem, idea and impact." },
-  { t: "Present on Foundation Day", d: "On 19 December, the 15 shortlisted students present their ideas to the expert panel." },
-  { t: "Awards & Recognition", d: "Three winners and three consolation awards are announced, with certificates for all presenters." },
+  { t: "Present on Foundation Day", d: "The 15 shortlisted students present their ideas to the expert panel." },
+  { t: "Awards & Recognition", d: "Three winners are announced, with certificates for all presenters." },
 ];
 
 export const FAQ = [

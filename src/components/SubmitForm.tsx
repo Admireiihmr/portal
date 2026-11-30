@@ -2,7 +2,8 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
-import { ACCEPT_ATTR, BRANCHES, DEADLINE_TEXT, MAX_FILE_MB, SUBMISSIONS_OPEN } from "@/lib/config";
+import { ACCEPT_ATTR, BRANCHES, MAX_FILE_MB, SUBMISSIONS_OPEN } from "@/lib/config";
+import { KEY_DATES } from "@/lib/content";
 import { normalise, validateFields, validateFile, type FieldErrors } from "@/lib/validation";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
@@ -284,9 +285,14 @@ export default function SubmitForm() {
             <li>
               <span className="sx-li-ic"><Icon name="cloudUpload" size={18} /></span>Up to {MAX_FILE_MB} MB per file
             </li>
-            <li>
-              <span className="sx-li-ic"><Icon name="calendar" size={18} /></span>Deadline: <b className="sx-pill">{DEADLINE_TEXT}</b>
-            </li>
+            {KEY_DATES.map((k) => (
+              <li key={k.t}>
+                <span className="sx-li-ic"><Icon name="calendar" size={18} /></span>
+                <span>
+                  {k.t}: <b className="sx-pill">{k.date}</b>
+                </span>
+              </li>
+            ))}
           </ul>
           <div className="sx-art" aria-hidden>
             <SubmitArt />

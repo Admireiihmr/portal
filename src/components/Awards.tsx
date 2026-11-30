@@ -80,7 +80,6 @@ export function Laurel({ n, color }: { n: number; color: string }) {
 }
 
 const CARDS = [
-  { icon: "trophy", title: "3 Consolation Awards", text: "Three more ideas are recognised on the day." },
   { icon: "users", title: "Pitch on Stage", text: "Every finalist presents to the expert panel." },
   { icon: "cert", title: "Certificate", text: "For every presenter, printed and digital." },
 ];
@@ -108,7 +107,7 @@ export default function Awards() {
           {/* the trigger sits on the heading: the words start clipped, and clipped elements never count as in view */}
           <motion.h2 className="aw-title" initial="hidden" whileInView="show" viewport={inView}>
             <span className="hl">
-              <motion.span variants={{ hidden: { y: reduce ? "0%" : "110%" }, show: { y: "0%", transition: { duration: 0.9, ease } } }}>Six Awards</motion.span>
+              <motion.span variants={{ hidden: { y: reduce ? "0%" : "110%" }, show: { y: "0%", transition: { duration: 0.9, ease } } }}>Three Awards</motion.span>
             </span>
             <span className="hl">
               <motion.span variants={{ hidden: { y: reduce ? "0%" : "110%" }, show: { y: "0%", transition: { delay: 0.1, duration: 0.9, ease } } }}>
@@ -123,7 +122,7 @@ export default function Awards() {
             </svg>
           </motion.h2>
           <motion.p className="aw-intro" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ delay: 0.2, duration: 0.7, ease }}>
-            The top three ideas win, three more receive consolation awards, and every presenter gets a certificate. Award details will be announced by the organisers.
+            The top three ideas win awards, and every presenter gets a certificate. Award details will be announced by the organisers.
           </motion.p>
           <ul className="aw-cards">
             {CARDS.map((c, i) => (
