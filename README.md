@@ -1,12 +1,12 @@
 # Foundation Day Idea Presentation – student portal
 
-Next.js site for IIHMR Bangalore / ADMIRE. Students read the rules, then submit **name, registration no., branch, an abstract file (PDF, DOCX or image) and a prototype link**. Each submission is saved to Google Drive in **one folder per student**.
+Next.js site for IIHMR Bangalore / ADMIRE. Students read the rules, then submit **name, registration no., branch, theme, an abstract file (PDF, DOCX or image) and a prototype link**. Each submission is saved to Google Drive in **one folder per student**.
 
 ```
 <your Drive folder>/
   IIH2401_Asha Rao/
     20261119-1028_My Abstract final.pdf       ← the uploaded abstract
-    20261119-1028_details.txt                ← name, reg no., e-mail, branch, title, contributors, prototype link
+    20261119-1028_details.txt                ← name, reg no., e-mail, branch, theme, title, contributors, prototype link
   IIH2402_Meera Nair/
     ...
 ```

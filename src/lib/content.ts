@@ -13,8 +13,8 @@ export const PHOTOS: { src: string; caption: string; wide?: boolean }[] = [
 
 export const KEY_DATES = [
   { date: "9 December 2026", t: "Submission deadline" },
-  { date: "13 December 2026", t: "1st round results" },
-  { date: "19 December 2026", t: "Final 15 present on Foundation Day" },
+  { date: "14 December 2026", t: "1st round results" },
+  { date: "19 December 2026", t: "Final 15 students present on Foundation Day" },
 ];
 
 export const STEPS = [
@@ -29,7 +29,7 @@ export const STEPS = [
 ];
 
 export const FAQ = [
-  { q: "What are the important dates?", a: "Submission deadline: 9 December 2026. 1st round results: 13 December 2026. The final 15 shortlisted students present on Foundation Day, 19 December 2026." },
+  { q: "What are the important dates?", a: "Submission deadline: 9 December 2026. 1st round results: 14 December 2026. The final 15 shortlisted students present on Foundation Day, 19 December 2026." },
   { q: "Who can take part?", a: "Any current IIHMR Bangalore student, first or second year. The event is not open to external participants." },
   { q: "Can I submit as a team?", a: "No. Entries are individual and there is a single presenter. You can list your contributors and they will be acknowledged, but the certificate is issued only in the presenter's name." },
   { q: "What should my abstract contain?", a: "A short description of the problem, your idea, how it works and the impact you expect. A page or two is enough, saved as a PDF, Word (.docx) or image file." },

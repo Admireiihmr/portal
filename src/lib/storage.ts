@@ -55,6 +55,7 @@ export function detailsText(s: Submission) {
     `Registration no.: ${f.regNo}`,
     `E-mail:           ${f.email}`,
     `Branch:           ${f.branch}`,
+    `Theme:            ${f.theme}`,
     `Idea title:       ${f.title}`,
     `Contributors:     ${f.collaborators || "-"} (acknowledgement only; the student above is the sole presenter)`,
     ``,

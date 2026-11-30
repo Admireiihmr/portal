@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
-import { ACCEPT_ATTR, BRANCHES, MAX_FILE_MB, SUBMISSIONS_OPEN } from "@/lib/config";
+import { ACCEPT_ATTR, BRANCHES, MAX_FILE_MB, SUBMISSIONS_OPEN, THEMES } from "@/lib/config";
 import { KEY_DATES } from "@/lib/content";
 import { normalise, validateFields, validateFile, type FieldErrors } from "@/lib/validation";
 import Icon from "./Icon";
@@ -150,7 +150,7 @@ function SxScenery() {
 }
 
 export default function SubmitForm() {
-  const [v, setV] = useState({ name: "", regNo: "", email: "", branch: "", title: "", collaborators: "", link: "", website: "" });
+  const [v, setV] = useState({ name: "", regNo: "", email: "", branch: "", theme: "", title: "", collaborators: "", link: "", website: "" });
   const [consent, setConsent] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -195,6 +195,7 @@ export default function SubmitForm() {
     fd.set("regNo", fields.regNo);
     fd.set("email", fields.email);
     fd.set("branch", fields.branch);
+    fd.set("theme", fields.theme);
     fd.set("title", fields.title);
     fd.set("collaborators", fields.collaborators);
     fd.set("link", fields.link);
@@ -232,7 +233,7 @@ export default function SubmitForm() {
   }
 
   function reset() {
-    setV({ name: "", regNo: "", email: "", branch: "", title: "", collaborators: "", link: "", website: "" });
+    setV({ name: "", regNo: "", email: "", branch: "", theme: "", title: "", collaborators: "", link: "", website: "" });
     setConsent(false);
     setFile(null);
     setErrors({});
@@ -280,7 +281,7 @@ export default function SubmitForm() {
               <span className="sx-li-ic"><Icon name="user" size={18} /></span>Individual entry, one presenter
             </li>
             <li>
-              <span className="sx-li-ic"><Icon name="layers" size={18} /></span>Any theme · abstract as PDF, DOCX or image
+              <span className="sx-li-ic"><Icon name="layers" size={18} /></span>{THEMES.length} themes · abstract as PDF, DOCX or image
             </li>
             <li>
               <span className="sx-li-ic"><Icon name="cloudUpload" size={18} /></span>Up to {MAX_FILE_MB} MB per file
@@ -369,6 +370,17 @@ export default function SubmitForm() {
                       <Err k="branch" />
                     </Field>
                   </div>
+                  <Field icon="layers">
+                    <label htmlFor="theme">Themes *</label>
+                    <select id="theme" value={v.theme} onChange={set("theme")} {...aria("theme")}>
+                      <option value="">Select a theme</option>
+                      {THEMES.map((t) => (
+                        <option key={t}>{t}</option>
+                      ))}
+                    </select>
+                    <Err k="theme" />
+                  </Field>
+
                   <Field icon="bulb">
                     <label htmlFor="title">Title of your idea *</label>
                     <input id="title" placeholder="Enter a concise title for your idea" value={v.title} onChange={set("title")} {...aria("title")} />

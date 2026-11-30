@@ -1,10 +1,11 @@
-import { ALLOWED_EXTENSIONS, BRANCHES, IMAGE_EXTENSIONS, MAX_FILE_MB } from "./config";
+import { ALLOWED_EXTENSIONS, BRANCHES, IMAGE_EXTENSIONS, MAX_FILE_MB, THEMES } from "./config";
 
 export type Fields = {
   name: string;
   regNo: string;
   email: string;
   branch: string;
+  theme: string;
   title: string;
   collaborators: string;
   link: string;
@@ -43,6 +44,7 @@ export function validateFields(f: Fields): FieldErrors {
   if (!/^[A-Z0-9][A-Z0-9\-\/_.]{2,23}$/.test(f.regNo)) errors.regNo = "Enter a valid registration number (3–24 letters or digits).";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) errors.email = "Enter a valid e-mail address.";
   if (!(BRANCHES as readonly string[]).includes(f.branch)) errors.branch = "Choose your branch.";
+  if (!(THEMES as readonly string[]).includes(f.theme)) errors.theme = "Choose a theme.";
   if (f.title.length < 4) errors.title = "Give your idea a short title.";
   if (!f.link) errors.link = "Enter the link to your prototype.";
   else if (f.link.length > MAX_LINK_LENGTH) errors.link = `This link is too long. Maximum is ${MAX_LINK_LENGTH} characters.`;
@@ -92,6 +94,7 @@ export function normalise(raw: {
   regNo?: unknown;
   email?: unknown;
   branch?: unknown;
+  theme?: unknown;
   title?: unknown;
   collaborators?: unknown;
   link?: unknown;
@@ -102,6 +105,7 @@ export function normalise(raw: {
     regNo: clean(raw.regNo, 24).toUpperCase(),
     email: clean(raw.email, 120).toLowerCase(),
     branch: clean(raw.branch, 80),
+    theme: clean(raw.theme, 80),
     title: clean(raw.title, 150),
     collaborators: clean(raw.collaborators, 200),
     // one extra character is kept so an over-long link is rejected instead of being silently cut
@@ -116,6 +120,7 @@ export function parseAndValidate(fd: FormData): { fields: Fields; file: File | n
     regNo: fd.get("regNo"),
     email: fd.get("email"),
     branch: fd.get("branch"),
+    theme: fd.get("theme"),
     title: fd.get("title"),
     collaborators: fd.get("collaborators"),
     link: fd.get("link"),

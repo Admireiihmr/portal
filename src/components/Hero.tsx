@@ -313,14 +313,27 @@ export default function Hero() {
               </span>
             </div>
           </motion.dl>
-          <motion.ul className="hero-dates" aria-label="Important dates" {...rise(0.65)}>
-            {KEY_DATES.map((k) => (
-              <li key={k.t}>
-                <span>{k.t}</span>
-                <b>{k.date}</b>
-              </li>
-            ))}
-          </motion.ul>
+          <motion.div className="hero-dates" {...rise(0.65)}>
+            <table>
+              <caption>
+                <Icon name="calendar" size={18} /> Important Dates
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Event</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {KEY_DATES.map((k) => (
+                  <tr key={k.t}>
+                    <th scope="row">{k.t}</th>
+                    <td>{k.date}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </motion.div>
         </div>
 
         <motion.div

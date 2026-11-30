@@ -11,6 +11,16 @@ export const BRANCHES = [
   "PGDM – Pharmaceutical Management",
 ] as const;
 
+export const THEMES = [
+  "NCDs and NTDs",
+  "Pharma",
+  "Mental Health",
+  "Communicable Diseases",
+  "Ageing",
+  "Healthcare Financing",
+  "Health Systems",
+] as const;
+
 // Vercel's serverless functions accept ~4.5 MB per request, so default to 4 MB there and 25 MB elsewhere.
 const DEFAULT_MAX_MB = process.env.NEXT_PUBLIC_VERCEL_ENV || process.env.VERCEL ? 4 : 25;
 export const MAX_FILE_MB = Number(process.env.NEXT_PUBLIC_MAX_FILE_MB ?? DEFAULT_MAX_MB) || DEFAULT_MAX_MB;
