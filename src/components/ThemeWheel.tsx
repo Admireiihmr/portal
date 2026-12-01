@@ -13,7 +13,7 @@ const LOOK: Record<(typeof THEMES)[number], { icon: string; color: string }> = {
   "Communicable Diseases": { icon: "virus", color: "#0e8f8f" },
   Ageing: { icon: "hourglass", color: "#d9770b" },
   "Healthcare Financing": { icon: "coins", color: "#2e8b45" },
-  "Health Systems": { icon: "building", color: "#2f6fd6" },
+  "Digital Health Systems (AI)": { icon: "building", color: "#2f6fd6" },
 };
 
 const STEP = 360 / THEMES.length;

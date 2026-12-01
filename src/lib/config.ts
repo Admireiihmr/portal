@@ -18,7 +18,7 @@ export const THEMES = [
   "Communicable Diseases",
   "Ageing",
   "Healthcare Financing",
-  "Health Systems",
+  "Digital Health Systems (AI)",
 ] as const;
 
 // Vercel's serverless functions accept ~4.5 MB per request, so default to 4 MB there and 25 MB elsewhere.
