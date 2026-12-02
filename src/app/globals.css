@@ -816,3 +816,12 @@ html:has(.gl[open]) { overflow: hidden; }
   .sx .fld input:not([type="checkbox"]), .sx .fld select { height: 37px; }
   .sx .drop { padding-block: 7px; }
 }
+
+/* accreditation logos in the footer */
+.ft-accred { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap; margin-top: 40px; }
+.ft-accred .ft-h { margin: 0; }
+.ft-accred ul { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.ft-accred li { width: 68px; height: 68px; display: grid; place-items: center; padding: 5px; border-radius: 50%; background: #fff; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6); }
+.ft-accred img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+.ft-accred + .footer-base { margin-top: 28px; }
+@media (max-width: 560px) { .ft-accred li { width: 58px; height: 58px; } }

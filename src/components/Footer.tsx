@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Icon from "./Icon";
 
+/** Approvals and accreditations, as shown on the IIHMR Bangalore website. */
+const ACCREDITATIONS = [
+  { file: "aicte.jpg", name: "AICTE – All India Council for Technical Education" },
+  { file: "nba.jpg", name: "NBA – National Board of Accreditation" },
+  { file: "aiu.jpg", name: "AIU – Association of Indian Universities" },
+  { file: "nabet.jpg", name: "NABET" },
+  { file: "naac.png", name: "NAAC – Accredited with Grade A" },
+];
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -43,6 +52,16 @@ export default function Footer() {
             <Icon name="send" size={16} /> Submit Your Prototype <Icon name="arrow" size={16} />
           </a>
         </div>
+      </div>
+      <div className="wrap ft-accred">
+        <p className="ft-h">Approved &amp; accredited</p>
+        <ul>
+          {ACCREDITATIONS.map((a) => (
+            <li key={a.file}>
+              <Image src={`/images/accreditation/${a.file}`} alt={a.name} title={a.name} width={96} height={96} />
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="wrap footer-base">
         <span>© {new Date().getFullYear()} IIHMR Bangalore. All rights reserved.</span>
