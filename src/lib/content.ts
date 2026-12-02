@@ -17,6 +17,15 @@ export const KEY_DATES = [
   { date: "19 December 2026", t: "Final 15 students present on Foundation Day" },
 ];
 
+/** Approvals and accreditations, as shown on the IIHMR Bangalore website. */
+export const ACCREDITATIONS = [
+  { file: "aicte.jpg", name: "AICTE – All India Council for Technical Education" },
+  { file: "nba.jpg", name: "NBA – National Board of Accreditation" },
+  { file: "aiu.jpg", name: "AIU – Association of Indian Universities" },
+  { file: "nabet.jpg", name: "NABET" },
+  { file: "naac.png", name: "NAAC – Accredited with Grade A" },
+];
+
 export const SUBMISSION_GUIDELINES = [
   { k: "Font", v: "Times New Roman" },
   { k: "Font Size", v: "12 pt" },

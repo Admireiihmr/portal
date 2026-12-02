@@ -1,14 +1,7 @@
 import Image from "next/image";
+import { ACCREDITATIONS } from "@/lib/content";
 import Icon from "./Icon";
 
-/** Approvals and accreditations, as shown on the IIHMR Bangalore website. */
-const ACCREDITATIONS = [
-  { file: "aicte.jpg", name: "AICTE – All India Council for Technical Education" },
-  { file: "nba.jpg", name: "NBA – National Board of Accreditation" },
-  { file: "aiu.jpg", name: "AIU – Association of Indian Universities" },
-  { file: "nabet.jpg", name: "NABET" },
-  { file: "naac.png", name: "NAAC – Accredited with Grade A" },
-];
 
 export default function Footer() {
   return (

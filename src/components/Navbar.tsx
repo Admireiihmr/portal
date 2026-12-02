@@ -2,6 +2,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ACCREDITATIONS } from "@/lib/content";
 import Icon from "./Icon";
 
 const LINKS = [
@@ -33,6 +34,13 @@ export default function Navbar() {
           <span className="sep" />
           <Image src="/images/admire.png" alt="ADMIRE – Center for Advancing Digital Health" width={900} height={507} priority />
         </a>
+        <ul className="nav-accred" aria-label="Approved and accredited by">
+          {ACCREDITATIONS.map((a) => (
+            <li key={a.file}>
+              <Image src={`/images/accreditation/${a.file}`} alt={a.name} title={a.name} width={96} height={96} />
+            </li>
+          ))}
+        </ul>
         <nav className="nav-links" aria-label="Main">
           {LINKS.map(([l, h]) => (
             <a key={h} href={h}>
