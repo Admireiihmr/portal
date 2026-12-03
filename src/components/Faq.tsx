@@ -15,14 +15,14 @@ function QuestionArt() {
     <svg viewBox="0 0 360 340" aria-hidden="true" className="fq-svg">
       <defs>
         <linearGradient id="qV" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#a68cff" />
-          <stop offset=".55" stopColor="#6f4fe4" />
-          <stop offset="1" stopColor="#4a2fb5" />
+          <stop offset="0" stopColor="#fcdb99" />
+          <stop offset=".55" stopColor="#fabd43" />
+          <stop offset="1" stopColor="#980c26" />
         </linearGradient>
         <radialGradient id="qGlass" cx="40%" cy="35%" r="65%">
           <stop offset="0" stopColor="#ffffff" stopOpacity=".85" />
-          <stop offset=".7" stopColor="#e5dcff" stopOpacity=".35" />
-          <stop offset="1" stopColor="#c9b8ff" stopOpacity=".2" />
+          <stop offset=".7" stopColor="#f8efe3" stopOpacity=".35" />
+          <stop offset="1" stopColor="#fde0a5" stopOpacity=".2" />
         </radialGradient>
         <radialGradient id="qGold" cx="40%" cy="35%" r="70%">
           <stop offset="0" stopColor="#fff3b0" />
@@ -38,9 +38,9 @@ function QuestionArt() {
         </filter>
       </defs>
       {/* pedestal */}
-      <ellipse cx="180" cy="312" rx="120" ry="22" fill="#4a2fb5" />
-      <ellipse cx="180" cy="300" rx="120" ry="22" fill="#7a5df0" />
-      <ellipse cx="180" cy="294" rx="104" ry="16" fill="#e9e2ff" />
+      <ellipse cx="180" cy="312" rx="120" ry="22" fill="#980c26" />
+      <ellipse cx="180" cy="300" rx="120" ry="22" fill="#fbc65c" />
+      <ellipse cx="180" cy="294" rx="104" ry="16" fill="#f9f2e8" />
       <ellipse cx="180" cy="294" rx="84" ry="11" fill="none" stroke="#ff9ad5" strokeWidth="3" filter="url(#qGlow)" opacity=".9" />
       {/* glass sphere */}
       <circle cx="180" cy="160" r="120" fill="url(#qGlass)" stroke="#ffffff" strokeOpacity=".8" strokeWidth="2" />
@@ -54,24 +54,24 @@ function QuestionArt() {
       <g className="fq-b1">
         <rect x="8" y="138" width="80" height="56" rx="18" fill="#ffffff" />
         <path d="M30 192l-6 18 22-14z" fill="#ffffff" />
-        <circle cx="30" cy="166" r="6" fill="#7a5df0" />
-        <circle cx="48" cy="166" r="6" fill="#7a5df0" />
-        <circle cx="66" cy="166" r="6" fill="#7a5df0" />
+        <circle cx="30" cy="166" r="6" fill="#fbc65c" />
+        <circle cx="48" cy="166" r="6" fill="#fbc65c" />
+        <circle cx="66" cy="166" r="6" fill="#fbc65c" />
       </g>
       {/* idea bubble */}
       <g className="fq-b2">
         <circle cx="300" cy="80" r="36" fill="#ffffff" />
         <circle cx="300" cy="74" r="16" fill="url(#qGold)" filter="url(#qGlow)" />
-        <rect x="293" y="90" width="14" height="10" rx="3" fill="#c9bbff" />
+        <rect x="293" y="90" width="14" height="10" rx="3" fill="#fde0a5" />
       </g>
       {/* checklist card */}
       <g className="fq-b3" transform="rotate(8 280 230)">
         <rect x="236" y="190" width="88" height="84" rx="12" fill="#ffffff" />
         {[210, 232, 254].map((y) => (
           <g key={y}>
-            <rect x="248" y={y - 7} width="14" height="14" rx="3" fill="#7a5df0" />
+            <rect x="248" y={y - 7} width="14" height="14" rx="3" fill="#fbc65c" />
             <path d={`M251 ${y}l3 3 5-6`} stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <rect x="268" y={y - 3} width="44" height="6" rx="3" fill="#c9bbff" />
+            <rect x="268" y={y - 3} width="44" height="6" rx="3" fill="#fde0a5" />
           </g>
         ))}
       </g>
@@ -88,7 +88,7 @@ export default function Faq() {
       <span className="fq-ribbon r1" aria-hidden />
       <span className="fq-ribbon r2" aria-hidden />
       <svg className="fq-spark" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M8 6l4 14M20 4l2 14M30 12l-8 10" stroke="#6b4de6" strokeWidth="4" strokeLinecap="round" />
+        <path d="M8 6l4 14M20 4l2 14M30 12l-8 10" stroke="#fabd43" strokeWidth="4" strokeLinecap="round" />
       </svg>
 
       <div className="wrap fq-grid">
@@ -107,7 +107,7 @@ export default function Faq() {
               </motion.span>
             </span>
             <svg className="fq-swoosh" viewBox="0 0 240 20" aria-hidden="true">
-              <motion.path d="M4 14 C 70 4, 160 4, 236 9" fill="none" stroke="#6b4de6" strokeWidth="5" strokeLinecap="round" variants={{ hidden: { pathLength: reduce ? 1 : 0 }, show: { pathLength: 1, transition: { delay: 0.6, duration: 0.8 } } }} />
+              <motion.path d="M4 14 C 70 4, 160 4, 236 9" fill="none" stroke="#fabd43" strokeWidth="5" strokeLinecap="round" variants={{ hidden: { pathLength: reduce ? 1 : 0 }, show: { pathLength: 1, transition: { delay: 0.6, duration: 0.8 } } }} />
             </svg>
           </motion.h2>
           <motion.p className="fq-sub" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ delay: 0.2, duration: 0.6, ease }}>

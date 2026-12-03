@@ -13,7 +13,7 @@ type Status = "idle" | "sending" | "done";
 const fmt = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
 function Confetti() {
-  const colors = ["#483a8f", "#7f5fc0", "#ffd200", "#d4261c", "#12a1a1"];
+  const colors = ["#722e2e", "#bf0f30", "#d4af37", "#d4261c", "#12a1a1"];
   return (
     <div className="confetti" aria-hidden>
       {Array.from({ length: 36 }).map((_, i) => (
@@ -41,7 +41,7 @@ function Field({ icon, children }: { icon: string; children: ReactNode }) {
   );
 }
 
-const GLOW = { fill: "none", stroke: "#d4c4ff", strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+const GLOW = { fill: "none", stroke: "#fde0a5", strokeWidth: 3, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 /** Laptop with an uploading document, a glowing caduceus and a stack of books. */
 function SubmitArt() {
@@ -49,8 +49,8 @@ function SubmitArt() {
     <svg viewBox="0 0 360 230" aria-hidden="true">
       <defs>
         <linearGradient id="saV" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9a7dff" />
-          <stop offset="1" stopColor="#5b3bd6" />
+          <stop offset="0" stopColor="#fcd68a" />
+          <stop offset="1" stopColor="#b60f2d" />
         </linearGradient>
         <filter id="saGlow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
@@ -61,27 +61,27 @@ function SubmitArt() {
         </filter>
       </defs>
       {/* laptop */}
-      <rect x="30" y="58" width="170" height="118" rx="10" fill="none" stroke="#c9b4ff" strokeWidth="4" filter="url(#saGlow)" />
-      <rect x="40" y="68" width="150" height="98" rx="6" fill="#2b1d70" opacity=".7" />
-      <path d="M10 180h210l-14 16H24z" fill="#8f73f2" stroke="#d4c4ff" strokeWidth="2" />
+      <rect x="30" y="58" width="170" height="118" rx="10" fill="none" stroke="#fde0a5" strokeWidth="4" filter="url(#saGlow)" />
+      <rect x="40" y="68" width="150" height="98" rx="6" fill="#5a1717" opacity=".7" />
+      <path d="M10 180h210l-14 16H24z" fill="#fbce74" stroke="#fde0a5" strokeWidth="2" />
       <g className="sa-doc">
-        <rect x="70" y="26" width="92" height="124" rx="8" fill="#f4f0ff" />
-        <rect x="84" y="98" width="64" height="6" rx="3" fill="#c9bbff" />
-        <rect x="84" y="112" width="52" height="6" rx="3" fill="#c9bbff" />
-        <rect x="84" y="126" width="58" height="6" rx="3" fill="#c9bbff" />
+        <rect x="70" y="26" width="92" height="124" rx="8" fill="#fcf8f3" />
+        <rect x="84" y="98" width="64" height="6" rx="3" fill="#fde0a5" />
+        <rect x="84" y="112" width="52" height="6" rx="3" fill="#fde0a5" />
+        <rect x="84" y="126" width="58" height="6" rx="3" fill="#fde0a5" />
         <rect x="94" y="44" width="44" height="40" rx="8" fill="url(#saV)" />
         <path d="M116 76V56M108 63l8-8 8 8" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
       {/* books */}
-      <rect x="238" y="176" width="100" height="18" rx="4" fill="#6a4ce0" stroke="#c9b4ff" strokeWidth="2" />
-      <rect x="246" y="156" width="88" height="20" rx="4" fill="#8466f0" stroke="#c9b4ff" strokeWidth="2" />
-      <rect x="240" y="138" width="92" height="18" rx="4" fill="#5b3bd6" stroke="#c9b4ff" strokeWidth="2" />
+      <rect x="238" y="176" width="100" height="18" rx="4" fill="#c81032" stroke="#fde0a5" strokeWidth="2" />
+      <rect x="246" y="156" width="88" height="20" rx="4" fill="#fbc965" stroke="#fde0a5" strokeWidth="2" />
+      <rect x="240" y="138" width="92" height="18" rx="4" fill="#b60f2d" stroke="#fde0a5" strokeWidth="2" />
       {/* caduceus */}
       <g className="sa-bulb" filter="url(#saGlow)">
-        <path d="M288 30v106" stroke="#efe9ff" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="288" cy="26" r="6" fill="#efe9ff" />
-        <path d="M288 40c-20-6-40-4-54 8 16 0 30 2 40 8M288 40c20-6 40-4 54 8-16 0-30 2-40 8" fill="none" stroke="#d4c4ff" strokeWidth="3.5" strokeLinecap="round" />
-        <path d="M276 60c24 8 24 20 0 28s-24 20 0 28M300 60c-24 8-24 20 0 28s24 20 0 28" fill="none" stroke="#b79cff" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M288 30v106" stroke="#fbf5ed" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="288" cy="26" r="6" fill="#fbf5ed" />
+        <path d="M288 40c-20-6-40-4-54 8 16 0 30 2 40 8M288 40c20-6 40-4 54 8-16 0-30 2-40 8" fill="none" stroke="#fde0a5" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M276 60c24 8 24 20 0 28s-24 20 0 28M300 60c-24 8-24 20 0 28s24 20 0 28" fill="none" stroke="#fde0a5" strokeWidth="3.5" strokeLinecap="round" />
       </g>
     </svg>
   );
@@ -112,7 +112,7 @@ function SxHex() {
       ].map((t, i) => (
         <g key={i} transform={`translate(${t.x} ${t.y})`}>
           <g className="hx-tile" style={{ animationDelay: `${-i * 0.5}s` }}>
-            <path d={hex} fill="rgba(143,108,255,.25)" stroke="#c9b4ff" strokeWidth="2.5" className="glow-stroke" />
+            <path d={hex} fill="rgba(252, 208, 122,.25)" stroke="#fde0a5" strokeWidth="2.5" className="glow-stroke" />
             <g fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">{t.icon}</g>
           </g>
         </g>
@@ -126,7 +126,7 @@ function SxScenery() {
   return (
     <>
       <svg className="sx-hosp" viewBox="0 0 300 200" aria-hidden="true">
-        <g fill="none" stroke="#b79cff" strokeWidth="2" opacity=".7">
+        <g fill="none" stroke="#fde0a5" strokeWidth="2" opacity=".7">
           <path d="M20 200V70h120v130M140 110h110v90M60 70V40h40v30" />
           <path d="M72 50h16M80 42v16" strokeWidth="4" />
           {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={36 + c * 34} y={90 + r * 32} width="18" height="16" />))}
@@ -134,7 +134,7 @@ function SxScenery() {
         </g>
       </svg>
       <svg className="sx-dna" viewBox="0 0 140 320" aria-hidden="true">
-        <g fill="none" stroke="#c9b4ff" strokeWidth="2.5" className="glow-stroke" opacity=".8">
+        <g fill="none" stroke="#fde0a5" strokeWidth="2.5" className="glow-stroke" opacity=".8">
           <path d="M20 0c0 40 100 60 100 100S20 160 20 200s100 60 100 100" />
           <path d="M120 0c0 40-100 60-100 100s100 60 100 100-100 60-100 100" />
           {Array.from({ length: 14 }, (_, i) => {
@@ -253,7 +253,7 @@ export default function SubmitForm() {
     <section id="submit" className="sx">
       <svg className="sx-waves" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
         {Array.from({ length: 6 }, (_, i) => (
-          <path key={i} d={`M-100 ${200 + i * 9} C 260 ${90 + i * 10}, 640 ${280 - i * 6}, 980 ${170 + i * 7} S 1380 ${70 + i * 9}, 1600 ${160 + i * 5}`} fill="none" stroke="#c4adff" strokeWidth={i === 2 ? 2 : 1} opacity={0.18 + (i === 2 ? 0.4 : (i % 3) * 0.08)} />
+          <path key={i} d={`M-100 ${200 + i * 9} C 260 ${90 + i * 10}, 640 ${280 - i * 6}, 980 ${170 + i * 7} S 1380 ${70 + i * 9}, 1600 ${160 + i * 5}`} fill="none" stroke="#fde0a5" strokeWidth={i === 2 ? 2 : 1} opacity={0.18 + (i === 2 ? 0.4 : (i % 3) * 0.08)} />
         ))}
       </svg>
       <div className="doc-photo sx-doc-photo" aria-hidden>
@@ -307,10 +307,10 @@ export default function SubmitForm() {
         <Reveal from="right">
           <div className="form-card sx-card">
             <svg className="sx-card-hex" viewBox="0 0 160 120" aria-hidden="true">
-              <g fill="none" stroke="#c9b4ff" strokeWidth="1.5">
-                <path d="M40 10l17 10v20L40 50 23 40V20z" /><path d="M76 30l17 10v20L76 70 59 60V40z" /><path d="M112 10l17 10v20l-17 10-17-10V20z" fill="rgba(167,139,255,.25)" /><path d="M76 70l17 10v20l-17 10-17-10V80z" />
+              <g fill="none" stroke="#fde0a5" strokeWidth="1.5">
+                <path d="M40 10l17 10v20L40 50 23 40V20z" /><path d="M76 30l17 10v20L76 70 59 60V40z" /><path d="M112 10l17 10v20l-17 10-17-10V20z" fill="rgba(252, 219, 152,.25)" /><path d="M76 70l17 10v20l-17 10-17-10V80z" />
               </g>
-              <path d="M106 30h12M112 24v12" stroke="#8f6cff" strokeWidth="3" strokeLinecap="round" />
+              <path d="M106 30h12M112 24v12" stroke="#fcd07a" strokeWidth="3" strokeLinecap="round" />
             </svg>
             <AnimatePresence mode="wait">
               {status === "done" ? (

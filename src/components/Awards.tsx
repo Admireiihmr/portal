@@ -43,8 +43,8 @@ export function Trophy({ tone }: { tone: keyof typeof TONES }) {
       {/* stem + base */}
       <path d="M54 74h12l3 14H51z" fill={`url(#v${id})`} />
       <rect x="40" y="88" width="40" height="8" rx="3" fill={`url(#m${id})`} />
-      <rect x="34" y="96" width="52" height="12" rx="4" fill="#3a2a8a" />
-      <rect x="34" y="96" width="52" height="3" rx="1.5" fill="#6d55d6" />
+      <rect x="34" y="96" width="52" height="12" rx="4" fill="#6e2222" />
+      <rect x="34" y="96" width="52" height="3" rx="1.5" fill="#c71032" />
     </svg>
   );
 }
@@ -115,10 +115,10 @@ export default function Awards() {
               </motion.span>
             </span>
             <svg className="aw-swoosh" viewBox="0 0 300 24" aria-hidden="true">
-              <motion.path d="M4 16 C 90 4, 190 4, 296 10" fill="none" stroke="#6b4de6" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={inView} transition={{ delay: 0.6, duration: 0.8, ease }} />
+              <motion.path d="M4 16 C 90 4, 190 4, 296 10" fill="none" stroke="#fabd43" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={inView} transition={{ delay: 0.6, duration: 0.8, ease }} />
             </svg>
             <svg className="aw-spark" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M10 26L18 6M22 30l14-6" stroke="#6b4de6" strokeWidth="4" strokeLinecap="round" />
+              <path d="M10 26L18 6M22 30l14-6" stroke="#fabd43" strokeWidth="4" strokeLinecap="round" />
             </svg>
           </motion.h2>
           <motion.p className="aw-intro" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={inView} transition={{ delay: 0.2, duration: 0.7, ease }}>
@@ -147,10 +147,10 @@ export default function Awards() {
             <ellipse cx="300" cy="150" rx="290" ry="70" fill="none" stroke="url(#awOrb)" strokeWidth="3" />
             <defs>
               <linearGradient id="awOrb" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#c9b6ff" stopOpacity="0" />
+                <stop offset="0" stopColor="#fde0a5" stopOpacity="0" />
                 <stop offset=".3" stopColor="#ffffff" />
-                <stop offset=".7" stopColor="#b79cff" />
-                <stop offset="1" stopColor="#c9b6ff" stopOpacity="0" />
+                <stop offset=".7" stopColor="#fde0a5" />
+                <stop offset="1" stopColor="#fde0a5" stopOpacity="0" />
               </linearGradient>
             </defs>
           </svg>

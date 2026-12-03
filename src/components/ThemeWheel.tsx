@@ -8,8 +8,8 @@ import Icon from "./Icon";
 /* icon and accent colour for each theme */
 const LOOK: Record<(typeof THEMES)[number], { icon: string; color: string }> = {
   "NCDs and NTDs": { icon: "heartPulse", color: "#e0483f" },
-  Pharma: { icon: "pill", color: "#7b5cff" },
-  "Mental Health": { icon: "brain", color: "#c0459c" },
+  Pharma: { icon: "pill", color: "#fbcb6a" },
+  "Mental Health": { icon: "brain", color: "#ae0e2b" },
   "Communicable Diseases": { icon: "virus", color: "#0e8f8f" },
   Ageing: { icon: "hourglass", color: "#d9770b" },
   "Healthcare Financing": { icon: "coins", color: "#2e8b45" },

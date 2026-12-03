@@ -13,9 +13,9 @@ function CtaArt() {
     <div className="fc-art" aria-hidden>
       <span className="fc-pedestal" />
       <svg className="fc-books" viewBox="0 0 140 70">
-        <rect x="4" y="44" width="132" height="22" rx="4" fill="#5b3bd6" />
+        <rect x="4" y="44" width="132" height="22" rx="4" fill="#b60f2d" />
         <rect x="4" y="44" width="132" height="5" rx="2" fill="#efe6cf" />
-        <rect x="14" y="20" width="114" height="24" rx="4" fill="#7a5df0" />
+        <rect x="14" y="20" width="114" height="24" rx="4" fill="#fbc65c" />
         <rect x="14" y="20" width="114" height="5" rx="2" fill="#efe6cf" />
         <rect x="104" y="20" width="8" height="30" fill="#ff8fb8" />
       </svg>
@@ -23,27 +23,27 @@ function CtaArt() {
         <Bulb heart />
       </div>
       <svg className="fc-laptop" viewBox="0 0 150 100">
-        <rect x="20" y="6" width="112" height="72" rx="6" fill="#6a4ce0" />
-        <rect x="27" y="13" width="98" height="58" rx="3" fill="#2b1d70" />
+        <rect x="20" y="6" width="112" height="72" rx="6" fill="#c81032" />
+        <rect x="27" y="13" width="98" height="58" rx="3" fill="#5a1717" />
         {[0, 1, 2, 3].map((k) => (
-          <rect key={k} x={40 + k * 18} y={56 - k * 10} width="11" height={10 + k * 10} rx="2" fill={k === 3 ? "#b9a6ff" : "#8f73f2"} />
+          <rect key={k} x={40 + k * 18} y={56 - k * 10} width="11" height={10 + k * 10} rx="2" fill={k === 3 ? "#fde0a5" : "#fbce74"} />
         ))}
         <path d="M40 46l18-10 18 6 26-20" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" />
         <path d="M96 22h8v8" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-        <path d="M6 82h140l-9 10H15z" fill="#8f73f2" />
+        <path d="M6 82h140l-9 10H15z" fill="#fbce74" />
       </svg>
       <svg className="fc-note" viewBox="0 0 60 60">
-        <rect x="6" y="8" width="46" height="44" rx="5" fill="#e8d9ff" transform="rotate(-10 29 30)" />
-        <rect x="14" y="20" width="26" height="4" rx="2" fill="#a693f0" transform="rotate(-10 29 30)" />
-        <rect x="14" y="30" width="20" height="4" rx="2" fill="#a693f0" transform="rotate(-10 29 30)" />
+        <rect x="6" y="8" width="46" height="44" rx="5" fill="#fde0a5" transform="rotate(-10 29 30)" />
+        <rect x="14" y="20" width="26" height="4" rx="2" fill="#fcd891" transform="rotate(-10 29 30)" />
+        <rect x="14" y="30" width="20" height="4" rx="2" fill="#fcd891" transform="rotate(-10 29 30)" />
       </svg>
       <svg className="fc-plane" viewBox="0 0 120 70">
-        <path d="M4 60c20-6 34-14 48-30" stroke="#c9b8ff" strokeWidth="2" strokeDasharray="4 6" fill="none" />
-        <path d="M60 22L116 4 92 56 78 38z" fill="#f4efff" />
-        <path d="M78 38l38-34-46 26z" fill="#c9b8ff" />
+        <path d="M4 60c20-6 34-14 48-30" stroke="#fde0a5" strokeWidth="2" strokeDasharray="4 6" fill="none" />
+        <path d="M60 22L116 4 92 56 78 38z" fill="#fcf8f2" />
+        <path d="M78 38l38-34-46 26z" fill="#fde0a5" />
       </svg>
       <svg className="fc-spark" viewBox="0 0 40 40">
-        <path d="M10 26L18 8M24 30l12-8" stroke="#c9b8ff" strokeWidth="4" strokeLinecap="round" />
+        <path d="M10 26L18 8M24 30l12-8" stroke="#fde0a5" strokeWidth="4" strokeLinecap="round" />
       </svg>
     </div>
   );
@@ -64,7 +64,7 @@ export default function FinalCta() {
             <h2 className="fc-title">
               Have an idea <em>worth sharing?</em>
               <svg className="fc-swoosh" viewBox="0 0 240 20" aria-hidden="true">
-                <motion.path d="M4 14 C 70 4, 160 4, 236 9" fill="none" stroke="#c49cff" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.8 }} />
+                <motion.path d="M4 14 C 70 4, 160 4, 236 9" fill="none" stroke="#fde0a5" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.8 }} />
               </svg>
             </h2>
             <p className="fc-text">

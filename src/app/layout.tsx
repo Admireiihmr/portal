@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Submit your prototype and pitch your idea on stage at the IIHMR Bangalore Foundation Day. Organised with ADMIRE, the Center for Advancing Digital Health.",
   icons: { icon: "/images/iihmr.png" },
 };
-export const viewport: Viewport = { themeColor: "#120f24", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1d0c0c", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

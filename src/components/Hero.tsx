@@ -18,17 +18,17 @@ export function Bulb({ heart = false }: { heart?: boolean }) {
       <defs>
         <radialGradient id={`bGlass${u}`} cx="45%" cy="38%" r="60%">
           <stop offset="0" stopColor="#ffffff" stopOpacity=".35" />
-          <stop offset=".55" stopColor="#8f78ff" stopOpacity=".18" />
-          <stop offset="1" stopColor="#5b3fd9" stopOpacity=".08" />
+          <stop offset=".55" stopColor="#fcd485" stopOpacity=".18" />
+          <stop offset="1" stopColor="#ba0f2f" stopOpacity=".08" />
         </radialGradient>
         <linearGradient id={`bLeaf${u}`} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor="#7cf7e1" />
           <stop offset="1" stopColor="#e9fffb" />
         </linearGradient>
         <linearGradient id={`bRing${u}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#7b5cff" />
-          <stop offset=".5" stopColor="#d7a6ff" />
-          <stop offset="1" stopColor="#7b5cff" />
+          <stop offset="0" stopColor="#fbcb6a" />
+          <stop offset=".5" stopColor="#fde0a5" />
+          <stop offset="1" stopColor="#fbcb6a" />
         </linearGradient>
         <filter id={`bGlow${u}`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="6" result="b" />
@@ -40,15 +40,15 @@ export function Bulb({ heart = false }: { heart?: boolean }) {
       </defs>
 
       {/* pedestal */}
-      <ellipse cx="110" cy="268" rx="80" ry="18" fill="#1d1640" />
-      <ellipse cx="110" cy="258" rx="80" ry="18" fill="#2a2160" />
+      <ellipse cx="110" cy="268" rx="80" ry="18" fill="#331212" />
+      <ellipse cx="110" cy="258" rx="80" ry="18" fill="#4d1a1a" />
       <ellipse cx="110" cy="256" rx="62" ry="12" fill="none" stroke={`url(#bRing${u})`} strokeWidth="3" filter={`url(#bGlow${u})`} />
 
       <g className="bulb-float">
         {/* orbit ring behind */}
         <ellipse className="bulb-orbit" cx="110" cy="118" rx="104" ry="34" fill="none" stroke={`url(#bRing${u})`} strokeWidth="2.5" strokeDasharray="160 90" transform="rotate(-14 110 118)" filter={`url(#bGlow${u})`} opacity=".9" />
         {/* glass */}
-        <path d="M110 30c-36 0-62 27-62 61 0 22 11 37 23 50 8 9 12 18 12 28v9h54v-9c0-10 4-19 12-28 12-13 23-28 23-50 0-34-26-61-62-61z" fill={`url(#bGlass${u})`} stroke="#b9a6ff" strokeWidth="2.5" filter={`url(#bGlow${u})`} />
+        <path d="M110 30c-36 0-62 27-62 61 0 22 11 37 23 50 8 9 12 18 12 28v9h54v-9c0-10 4-19 12-28 12-13 23-28 23-50 0-34-26-61-62-61z" fill={`url(#bGlass${u})`} stroke="#fde0a5" strokeWidth="2.5" filter={`url(#bGlow${u})`} />
         <path d="M78 64c8-12 20-18 32-19" stroke="#fff" strokeOpacity=".7" strokeWidth="4" strokeLinecap="round" fill="none" />
         {heart ? (
           <g filter={`url(#bGlow${u})`}>
@@ -66,10 +66,10 @@ export function Bulb({ heart = false }: { heart?: boolean }) {
           </>
         )}
         {/* base */}
-        <rect x="84" y="178" width="52" height="11" rx="5" fill="#c4b6ff" />
-        <rect x="87" y="192" width="46" height="10" rx="5" fill="#9e8cf0" />
-        <rect x="91" y="205" width="38" height="10" rx="5" fill="#7d6ad8" />
-        <path d="M98 218h24l-5 10h-14z" fill="#5d4cb8" />
+        <rect x="84" y="178" width="52" height="11" rx="5" fill="#fde0a5" />
+        <rect x="87" y="192" width="46" height="10" rx="5" fill="#fcd68a" />
+        <rect x="91" y="205" width="38" height="10" rx="5" fill="#fbc252" />
+        <path d="M98 218h24l-5 10h-14z" fill="#ad0e2b" />
       </g>
     </svg>
   );
@@ -82,10 +82,10 @@ function Waves() {
     <svg className="hero-waves" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="wGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#5b3fd9" stopOpacity="0" />
-          <stop offset=".25" stopColor="#7b5cff" />
-          <stop offset=".6" stopColor="#c58cff" />
-          <stop offset="1" stopColor="#6f4dff" stopOpacity=".2" />
+          <stop offset="0" stopColor="#ba0f2f" stopOpacity="0" />
+          <stop offset=".25" stopColor="#fbcb6a" />
+          <stop offset=".6" stopColor="#fcdb99" />
+          <stop offset="1" stopColor="#fbc65b" stopOpacity=".2" />
         </linearGradient>
         <filter id="wGlow">
           <feGaussianBlur stdDeviation="3" result="b" />
@@ -160,8 +160,8 @@ export default function Hero() {
               />
               <defs>
                 <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#8b6cff" stopOpacity="0" />
-                  <stop offset=".35" stopColor="#c9b4ff" />
+                  <stop offset="0" stopColor="#fcd07a" stopOpacity="0" />
+                  <stop offset=".35" stopColor="#fde0a5" />
                   <stop offset="1" stopColor="#ffffff" />
                 </linearGradient>
               </defs>

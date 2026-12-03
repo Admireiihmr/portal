@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <svg className="ft-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
         {Array.from({ length: 6 }, (_, i) => (
-          <path key={i} d={`M-100 ${140 + i * 7} C 300 ${60 + i * 9}, 700 ${200 - i * 5}, 1000 ${120 + i * 6} S 1400 ${60 + i * 8}, 1600 ${130 + i * 4}`} fill="none" stroke="#8f6cff" strokeWidth={i === 2 ? 2 : 1} opacity={0.15 + (i === 2 ? 0.45 : (i % 3) * 0.1)} />
+          <path key={i} d={`M-100 ${140 + i * 7} C 300 ${60 + i * 9}, 700 ${200 - i * 5}, 1000 ${120 + i * 6} S 1400 ${60 + i * 8}, 1600 ${130 + i * 4}`} fill="none" stroke="#fcd07a" strokeWidth={i === 2 ? 2 : 1} opacity={0.15 + (i === 2 ? 0.45 : (i % 3) * 0.1)} />
         ))}
       </svg>
       {/* the campus building, tinted into the footer colour */}
